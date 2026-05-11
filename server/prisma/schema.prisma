@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id           Int      @id @default(autoincrement())
+  username     String   @unique
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
+
+model Product {
+  id           Int      @id @default(autoincrement())
+  name         String
+  category     String
+  description  String   @db.Text
+  priceR       Float
+  package      String?
+  image        String?
+  availability Boolean  @default(true)
+  createdAt    DateTime @default(now())
+}
+
+model Testimonial {
+  id        Int      @id @default(autoincrement())
+  fullName  String
+  location  String
+  message   String   @db.Text
+  status    String   @default("pending")
+  createdAt DateTime @default(now())
+}
+
+model Project {
+  id          Int      @id @default(autoincrement())
+  title       String
+  category    String
+  description String   @db.Text
+  image       String?
+  createdAt   DateTime @default(now())
+}
+
+model RFQRequest {
+  id             Int      @id @default(autoincrement())
+  fullName       String
+  email          String
+  phone          String
+  requestDetails String   @db.Text
+  attachment     String?
+  createdAt      DateTime @default(now())
+}
+
+model NewsletterSubscriber {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
